@@ -1,65 +1,61 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const categories = [
+  { icon: "🌬️", title: "Breathing Exercises", description: "Guided breathing patterns to calm your nervous system", color: "bg-blue-50" },
+  { icon: "🌍", title: "Grounding", description: "5-4-3-2-1 sensory technique to anchor you in the present", color: "bg-green-50" },
+  { icon: "💆", title: "Muscle Relaxation", description: "Progressive tension and release for full-body calm", color: "bg-purple-50" },
+  { icon: "📝", title: "Journaling", description: "Guided prompts to process thoughts and feelings", color: "bg-amber-50" },
+  { icon: "🧘", title: "Meditation", description: "Timed meditation sessions with gentle guidance", color: "bg-indigo-50" },
+  { icon: "💡", title: "Thought Reframing", description: "CBT-based technique to challenge anxious thoughts", color: "bg-rose-50" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="animate-fade-in">
+      <section className="max-w-3xl mx-auto text-center px-4 pt-16 pb-12">
+        <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 leading-tight">
+          Find Your <span className="text-primary">Calm</span>
+        </h1>
+        <p className="text-lg text-muted max-w-xl mx-auto mb-8">
+          Evidence-based techniques to help you manage anxiety, reduce stress,
+          and reconnect with the present moment.
+        </p>
+        <Link
+          href="/techniques"
+          className="inline-block px-8 py-3 rounded-full bg-primary text-white font-medium hover:bg-primary-dark transition-colors"
+        >
+          Explore Techniques
+        </Link>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-4 pb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {categories.map((cat) => (
+            <Link
+              key={cat.title}
+              href="/techniques"
+              className={`${cat.color} rounded-2xl p-6 hover:shadow-md transition-all duration-300 hover:-translate-y-1`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <div className="text-4xl mb-3">{cat.icon}</div>
+              <h3 className="font-semibold text-foreground mb-1">{cat.title}</h3>
+              <p className="text-sm text-foreground/60">{cat.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-3xl mx-auto text-center px-4 pb-16">
+        <div className="bg-card-bg rounded-2xl p-8 shadow-sm border border-primary/5">
+          <h2 className="text-xl font-semibold text-foreground mb-2">
+            You don&apos;t have to face it alone
+          </h2>
+          <p className="text-muted text-sm max-w-md mx-auto">
+            If you&apos;re experiencing severe anxiety, please reach out to a
+            mental health professional. These techniques are supplements to — not
+            replacements for — professional care.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
     </div>
   );
 }
